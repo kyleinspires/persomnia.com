@@ -35,7 +35,7 @@ footer .fine{margin:1.6em 0 0}a:hover{color:#FFD98A}a:focus-visible{outline:2px 
 </head>
 <body>
 <section id="vista">
-<video src="assets/vista.mp4" poster="assets/vista.jpg" muted loop playsinline autoplay aria-label="A traveller floats above a village at dusk. Far off, a giant in a pointed hat sits asleep in front of an enormous moon."></video>
+<video data-src="vista" poster="assets/vista.jpg?v=3" muted loop playsinline autoplay aria-label="A traveller floats above a village at dusk. Far off, a giant in a pointed hat sits asleep in front of an enormous moon."></video>
 <header>
 <h1><img src="assets/wordmark.png?v=2" alt="Persomnia" width="1600" height="360"></h1>
 <p class="tag">Through dreams we fly</p>
@@ -43,16 +43,23 @@ footer .fine{margin:1.6em 0 0}a:hover{color:#FFD98A}a:focus-visible{outline:2px 
 </header>
 </section>
 <main>
-<section class="scene"><video data-src="assets/skim.mp4" poster="assets/skim.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><p>Fly low, and the lights gather around you.</p></section>
-<section class="scene"><video data-src="assets/hunt.mp4" poster="assets/hunt.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><p>Something is drawn to it.</p></section>
-<section class="scene"><video data-src="assets/sea.mp4" poster="assets/sea.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><p>Carry it to the one who sleeps at the end of the world.</p></section>
-<section class="scene"><video data-src="assets/wake.mp4" poster="assets/wake.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><p>Then watch what wakes.</p></section>
+<section class="scene"><video data-src="skim" poster="assets/skim.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Fly low, and the lights gather around you.</p></section>
+<section class="scene"><video data-src="hunt" poster="assets/hunt.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Something is drawn to it.</p></section>
+<section class="scene"><video data-src="wake" poster="assets/wake.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Wake the one who sleeps at the end of the world.</p></section>
+<section class="scene"><video data-src="city" poster="assets/city.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Fly through a city under a black hole.</p></section>
+<section class="scene"><video data-src="bells" poster="assets/bells.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Ring its bells, and the sky catches fire.</p></section>
+<section class="scene"><video data-src="dress" poster="assets/dress.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Dress for the dream.</p></section>
+<section class="scene"><video data-src="birds" poster="assets/birds.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Find a forest where every leaf is a bird.</p></section>
+<section class="scene"><video data-src="climb" poster="assets/climb.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Follow the lights up through the branches.</p></section>
+<section class="scene"><video data-src="sunset" poster="assets/sunset.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Then stay for the sunset.</p></section>
 </main>
 <footer><img src="assets/wordmark.png?v=2" alt="" width="1600" height="360" loading="lazy"><p>Coming to Steam</p><a href="mailto:persomniagame@proton.me">persomniagame@proton.me</a><p class="fine"><a href="privacy/">Privacy</a></p></footer>
 <script>
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,all=[...document.querySelectorAll('video')];
-if(calm)all.forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=false});
-else{const o=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'35% 0px'});all.forEach(v=>o.observe(v))}
+// two kinds of every film: AV1 in 1440p, and H.264 for browsers that cannot play it
+const load=v=>{const n=v.dataset.src;if(!n)return;delete v.dataset.src;for(const[f,t]of[['','video/mp4; codecs="av01.0.13M.10"'],['-h264','video/mp4']]){const s=document.createElement('source');s.src=`assets/${n}${f}.mp4?v=3`;s.type=t;v.append(s)}v.load()};
+if(calm)all.forEach(v=>v.removeAttribute('autoplay'));
+else{const o=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{rootMargin:'35% 0px'});all.forEach(v=>o.observe(v))}
 </script>
 </body>
 </html>
