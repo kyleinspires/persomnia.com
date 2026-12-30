@@ -2,20 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Persomnia</title>
 <meta name="description" content="Through dreams we fly. A painted game of flight. Coming to Steam.">
 <meta name="theme-color" content="#1E2440">
-<meta property="og:title" content="Persomnia"><meta property="og:description" content="Through dreams we fly. Coming to Steam."><meta property="og:image" content="https://persomnia.com/assets/share.jpg?v=2"><meta property="og:url" content="https://persomnia.com/"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/icon.png?v=2">
+<meta property="og:title" content="Persomnia"><meta property="og:description" content="Through dreams we fly. Coming to Steam."><meta property="og:image" content="https://persomnia.com/assets/share.jpg?v=3"><meta property="og:url" content="https://persomnia.com/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png?v=3">
 <style>
 @font-face{font-family:Cormorant;src:url(assets/CormorantGaramond.woff2) format("woff2");font-weight:300 700;font-display:swap}
 *{box-sizing:border-box;margin:0}
 html{background:#17162b}
 body{background:#17162b;color:#FFF4E2;font-family:Cormorant,Georgia,serif;-webkit-font-smoothing:antialiased}
 section{position:relative;height:100vh;height:100svh;overflow:hidden}
-video,.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#vista video{object-position:62% 50%}
+section img.still,video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+video{opacity:.01}video.on{opacity:1}
+#vista video,#vista .still{object-position:62% 50%}
 #vista::after,.scene::after{content:"";position:absolute;inset:0;pointer-events:none}
 #vista::after{background:radial-gradient(70% 58% at 26% 34%,rgba(30,28,62,.56),transparent 72%),linear-gradient(transparent 72%,#17162b)}
 .scene::after{background:linear-gradient(#17162b,transparent 24%,transparent 70%,#17162b),radial-gradient(60% 34% at 50% 88%,rgba(23,22,43,.62),transparent)}
@@ -29,37 +30,58 @@ footer img{width:min(330px,60vw);height:auto}
 footer p{font-size:clamp(21px,1.9vw,29px);color:#FFD98A;font-weight:500;margin:1.5em 0 .7em}
 a{color:#FFE9CC;font-size:clamp(18px,1.4vw,22px);text-decoration-color:rgba(255,217,138,.55);text-underline-offset:.3em}
 footer .fine{margin:1.6em 0 0}a:hover{color:#FFD98A}a:focus-visible{outline:2px solid #FFD98A;outline-offset:6px}
-@media (max-width:760px),(max-aspect-ratio:1/1){header{left:7vw;right:7vw;width:auto;top:12svh}#vista::after{background:linear-gradient(rgba(30,28,62,.6),transparent 52%,transparent 78%,#17162b)}#vista video{object-position:68% 50%}.soon{position:absolute;top:71svh;left:0;right:0;margin:0;text-align:center}}
+/* upright and small screens: films cut upright of their own, one below the other, and the words under the picture's edge */
+@media (max-width:760px),(max-aspect-ratio:1/1){
+#vista{height:auto;aspect-ratio:13/20;max-height:100svh;width:100%}
+header{left:7vw;right:7vw;width:auto;top:max(7%,calc(env(safe-area-inset-top) + 20px));bottom:7%}
+#vista::after{background:linear-gradient(rgba(30,28,62,.6),transparent 46%,transparent 78%,#17162b)}
+#vista video,#vista .still{object-position:50% 50%}
+.tag{letter-spacing:.24em;font-size:clamp(12px,3.4vw,18px)}
+.soon{position:absolute;bottom:0;left:0;right:0;margin:0;text-align:center;font-size:clamp(22px,6vw,32px)}
+.scene{height:auto;aspect-ratio:4/5;margin-bottom:9vw}
+.scene::after{background:linear-gradient(#17162b,transparent 14%,transparent 62%,#17162b)}
+.scene p{bottom:5%;padding:0 7vw;font-size:clamp(25px,7vw,44px)}
+footer{padding:12vh 8vw calc(9vh + env(safe-area-inset-bottom))}footer a{display:inline-block;padding:10px 6px;font-size:clamp(18px,5vw,22px)}footer .fine{margin:.6em 0 0}
+}
 .soon{color:#FFF4E2!important;text-shadow:0 1px 3px rgba(20,16,40,.9),0 0 18px rgba(20,16,40,.75)}
 </style>
 </head>
 <body>
 <section id="vista">
-<video data-src="vista" poster="assets/vista.jpg?v=3" muted loop playsinline autoplay aria-label="A traveller floats above a village at dusk. Far off, a giant in a pointed hat sits asleep in front of an enormous moon."></video>
+<picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="assets/vista-phone.jpg?v=4"><img class="still" src="assets/vista.jpg?v=4" alt="A traveler floats above a village at dusk. Far off, a giant in a pointed hat sits asleep in front of an enormous moon." fetchpriority=high decoding="async"></picture><video data-src="vista" muted loop playsinline preload="none" aria-hidden="true"></video>
 <header>
-<h1><img src="assets/wordmark.png?v=2" alt="Persomnia" width="1600" height="360"></h1>
+<h1><img src="assets/wordmark.png?v=3" alt="Persomnia" width="1400" height="412"></h1>
 <p class="tag">Through dreams we fly</p>
 <p class="soon">Coming to Steam</p>
 </header>
 </section>
 <main>
-<section class="scene"><video data-src="skim" poster="assets/skim.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Fly low, and the lights gather around you.</p></section>
-<section class="scene"><video data-src="hunt" poster="assets/hunt.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Something is drawn to it.</p></section>
-<section class="scene"><video data-src="wake" poster="assets/wake.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Wake the one who sleeps at the end of the world.</p></section>
-<section class="scene"><video data-src="city" poster="assets/city.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Fly through a city under a black hole.</p></section>
-<section class="scene"><video data-src="bells" poster="assets/bells.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Ring its bells, and the sky catches fire.</p></section>
-<section class="scene"><video data-src="dress" poster="assets/dress.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Dress for the dream.</p></section>
-<section class="scene"><video data-src="birds" poster="assets/birds.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Find a forest where every leaf is a bird.</p></section>
-<section class="scene"><video data-src="climb" poster="assets/climb.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Follow the lights up through the branches.</p></section>
-<section class="scene"><video data-src="sunset" poster="assets/sunset.jpg?v=3" muted loop playsinline preload="none" aria-hidden="true"></video><p>Then stay for the sunset.</p></section>
+<section class="scene"><picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="assets/sea-phone.jpg?v=4"><img class="still" src="assets/sea.jpg?v=4" alt="" loading=lazy decoding="async"></picture><video data-src="sea" muted loop playsinline preload="none" aria-hidden="true"></video><p>Skim the sea below a mountain of water.</p></section>
+<section class="scene"><picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="assets/lightning-phone.jpg?v=4"><img class="still" src="assets/lightning.jpg?v=4" alt="" loading=lazy decoding="async"></picture><video data-src="lightning" muted loop playsinline preload="none" aria-hidden="true"></video><p>Catch lightning, and carry it across the dunes.</p></section>
+<section class="scene"><picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="assets/dress-phone.jpg?v=4"><img class="still" src="assets/dress.jpg?v=4" alt="" loading=lazy decoding="async"></picture><video data-src="dress" muted loop playsinline preload="none" aria-hidden="true"></video><p>Dress for the dream.</p></section>
+<section class="scene"><picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="assets/birds-phone.jpg?v=4"><img class="still" src="assets/birds.jpg?v=4" alt="" loading=lazy decoding="async"></picture><video data-src="birds" muted loop playsinline preload="none" aria-hidden="true"></video><p>Find a forest where every leaf is a bird.</p></section>
+<section class="scene"><picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="assets/turtle-phone.jpg?v=4"><img class="still" src="assets/turtle.jpg?v=4" alt="" loading=lazy decoding="async"></picture><video data-src="turtle" muted loop playsinline preload="none" aria-hidden="true"></video><p>Land on an island that can swim.</p></section>
 </main>
-<footer><img src="assets/wordmark.png?v=2" alt="" width="1600" height="360" loading="lazy"><p>Coming to Steam</p><a href="mailto:persomniagame@proton.me">persomniagame@proton.me</a><p class="fine"><a href="privacy/">Privacy</a></p></footer>
+<footer><img src="assets/wordmark.png?v=3" alt="" width="1400" height="412" loading="lazy"><p>Coming to Steam</p><a href="mailto:persomniagame@proton.me">persomniagame@proton.me</a><p class="fine"><a href="privacy/">Privacy</a></p></footer>
 <script>
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,all=[...document.querySelectorAll('video')];
-// two kinds of every film: AV1 in 1440p, and H.264 for browsers that cannot play it
-const load=v=>{const n=v.dataset.src;if(!n)return;delete v.dataset.src;for(const[f,t]of[['','video/mp4; codecs="av01.0.13M.10"'],['-h264','video/mp4']]){const s=document.createElement('source');s.src=`assets/${n}${f}.mp4?v=3`;s.type=t;v.append(s)}v.load()};
-if(calm)all.forEach(v=>v.removeAttribute('autoplay'));
-else{const o=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){load(v);v.play().catch(()=>{})}else v.pause()}),{rootMargin:'35% 0px'});all.forEach(v=>o.observe(v))}
+// Only the film in view plays, and only the next one waits beside it. All others are let go completely: a phone that has to hold every film at once runs out of memory and closes the page.
+const all=[...document.querySelectorAll('video')],upright=matchMedia('(max-width:760px),(max-aspect-ratio:1/1)'),calm=matchMedia('(prefers-reduced-motion: reduce)'),touch=matchMedia('(hover: none) and (pointer: coarse)');
+let big=false;const seen=new Map(),kind=()=>upright.matches?'-phone':big&&!touch.matches?'':'-h264';
+const drop=v=>{if(!v.src)return;v.classList.remove('on');v.pause();v.removeAttribute('src');v.load()};
+const load=v=>{const u=`assets/${v.dataset.src}${v.dataset.plain?'-h264':kind()}.mp4?v=4`;if(v.getAttribute('src')!==u){v.classList.remove('on');v.src=u;v.preload='auto'}};
+function choose(){
+  if(calm.matches||navigator.connection&&navigator.connection.saveData||document.hidden)return all.forEach(v=>document.hidden?v.pause():drop(v));
+  let best=-1,most=.15;all.forEach((v,i)=>{const r=seen.get(v)||0;if(r>most){most=r;best=i}});
+  if(best<0)return all.forEach(v=>(seen.get(v)||0)>0?v.pause():drop(v));
+  const next=all.findIndex((v,i)=>i!==best&&(seen.get(v)||0)>0);
+  all.forEach((v,i)=>{if(i===best){load(v);if(v.paused)v.play().catch(()=>{})}else{v.pause();if(i===next)load(v);else drop(v)}});
+}
+all.forEach(v=>{v.addEventListener('playing',()=>v.classList.add('on'));v.addEventListener('error',()=>{if(v.src&&!v.dataset.plain&&kind()===''){v.dataset.plain=1;choose()}else v.classList.remove('on')})});
+const eye=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.intersectionRatio));choose()},{threshold:[0,.05,.15,.3,.45,.6,.75,.9]});
+for(const m of[upright,calm])m.addEventListener('change',choose);document.addEventListener('visibilitychange',choose);
+// the large films (AV1, 1440p) only where the machine plays them with ease
+const ask=navigator.mediaCapabilities?navigator.mediaCapabilities.decodingInfo({type:'file',video:{contentType:'video/mp4; codecs="av01.0.13M.10"',width:2560,height:1440,bitrate:2e7,framerate:60}}).then(r=>r.supported&&r.smooth&&r.powerEfficient).catch(()=>false):Promise.resolve(false);
+ask.then(r=>{big=r;all.forEach(v=>eye.observe(v))});
 </script>
 </body>
 </html>
